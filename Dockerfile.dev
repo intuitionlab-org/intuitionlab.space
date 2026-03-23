@@ -1,0 +1,92 @@
+# IntuitionLab.space 开发环境
+# 两阶段：base 系统依赖，dev 在 base 上安装 Rust（层缓存后不重复下载）
+
+# -----------------------------------------------------------------------------
+# base：Rocky + 镜像源 + 系统与构建依赖
+# -----------------------------------------------------------------------------
+FROM rockylinux:9 AS base
+
+# Rocky 镜像源
+RUN sed -e "s|^mirrorlist=|#mirrorlist=|g" \
+    -e "s|^#baseurl=http://dl.rockylinux.org/\\\$contentdir|baseurl=https://mirrors.cloud.tencent.com/rocky|g" \
+    -i.bak /etc/yum.repos.d/[Rr]ocky*.repo
+RUN dnf makecache
+
+# EPEL 镜像源
+RUN dnf -y install epel-release
+RUN sed -e "s!^metalink=!#metalink=!g" \
+    -e "s!^#baseurl=!baseurl=!g" \
+    -e "s!https\\?://download\\.fedoraproject\\.org/pub/epel!https://mirrors.cloud.tencent.com/epel!g" \
+    -e "s!https\\?://download\\.example/pub/epel!https://mirrors.cloud.tencent.com/epel!g" \
+    -i /etc/yum.repos.d/epel.repo
+RUN sed -e "s!^metalink=!#metalink=!g" \
+    -e "s!^#baseurl=!baseurl=!g" \
+    -e "s!https\\?://download\\.fedoraproject\\.org/pub/epel!https://mirrors.cloud.tencent.com/epel!g" \
+    -e "s!https\\?://download\\.example/pub/epel!https://mirrors.cloud.tencent.com/epel!g" \
+    -i /etc/yum.repos.d/epel-testing.repo 2>/dev/null || true
+RUN dnf makecache
+
+# 构建依赖
+RUN dnf -y install \
+    gcc \
+    gcc-c++ \
+    make \
+    cmake \
+    pkgconfig \
+    openssl-devel \
+    clang \
+    && dnf clean all
+
+# 日常工具与 locale
+RUN dnf -y install --allowerasing \
+    git \
+    curl \
+    wget \
+    vim \
+    less \
+    jq \
+    tree \
+    procps-ng \
+    lsof \
+    net-tools \
+    unzip \
+    rsync \
+    glibc-langpack-en \
+    && dnf clean all
+
+# Rust
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain stable -y
+ENV PATH=/root/.cargo/bin:$PATH
+
+# crates.io 镜像
+RUN mkdir -p /root/.cargo && \
+    printf '%s\n' \
+    '[source.crates-io]' \
+    'replace-with = "ustc"' \
+    '' \
+    '[source.ustc]' \
+    'registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"' \
+    '' \
+    '[http]' \
+    'multiplexing = false' \
+    > /root/.cargo/config.toml
+
+RUN rustup target add wasm32-unknown-unknown
+
+RUN cargo install \
+    dioxus-cli \
+    cargo-watch \
+    cargo-audit \
+    cargo-deny \
+    cargo-edit
+
+# Nodejs
+RUN dnf module enable nodejs:20 -y
+RUN dnf -y install nodejs
+
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
+
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]
