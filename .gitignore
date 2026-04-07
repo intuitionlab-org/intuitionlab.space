@@ -8,6 +8,11 @@ target/
 .env
 .env.*
 
+# 本地工具 / 临时工作区
+.tmp/
+.vscode/
+sweep.timestamp
+
 # 日志
 *.log
 
