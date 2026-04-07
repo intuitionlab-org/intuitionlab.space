@@ -1,0 +1,101 @@
+.contact-link {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-out), color 0.3s ease;
+}
+
+.contact-link:hover {
+  background-size: 100% 1px;
+  color: #c0c8d8;
+}
+
+.nav-link {
+  color: var(--ink-tertiary);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.current {
+  color: var(--ink-secondary);
+}
+
+.nav-link.current {
+  color: var(--ink);
+}
+
+.console-link {
+  color: var(--ink-tertiary);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.console-link:hover {
+  color: var(--ink-secondary);
+}
+
+.console-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.console-tab {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  color: var(--ink-tertiary);
+  text-decoration: none;
+  font-size: 12px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.console-tab:hover {
+  color: var(--ink-secondary);
+  border-color: var(--accent-dim);
+}
+
+.console-tab.current {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: rgba(91, 126, 168, 0.08);
+}
+
+.service-link-primary,
+.service-link-secondary {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.service-link-primary {
+  color: var(--ink);
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(91, 126, 168, 0.12);
+  border: 1px solid rgba(91, 126, 168, 0.22);
+}
+
+.service-link-primary:hover {
+  background: rgba(91, 126, 168, 0.18);
+}
+
+.service-link-secondary {
+  color: var(--ink-tertiary);
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.service-link-secondary:hover {
+  color: var(--ink-secondary);
+  border-color: var(--accent-dim);
+}

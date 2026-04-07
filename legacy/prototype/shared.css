@@ -1,0 +1,482 @@
+/* IntuitionLab 原型 — 共享样式 */
+:root {
+  --surface-0: #060709;
+  --surface-1: #0b0c10;
+  --surface-2: #101218;
+  --surface-3: #161820;
+  --surface-4: #1c1f28;
+  --ink: #e2e4ea;
+  --ink-secondary: #939ab0;
+  --ink-tertiary: #5a607a;
+  --ink-faint: #333850;
+  --line: #1a1e2c;
+  --line-strong: #242838;
+  --accent: #5b7ea8;
+  --accent-dim: #3e5978;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* 服务页：遮罩置于底层，避免挡住左侧聊天输入 */
+body.page-services::after {
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(91, 126, 168, 0.2);
+}
+
+.mark-line {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(180deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  vertical-align: middle;
+  margin: 0 14px;
+  opacity: 0.6;
+}
+
+.thesis-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 30% 45%, rgba(91,126,168,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 90% at 75% 55%, rgba(50,70,110,0.04) 0%, transparent 55%);
+}
+
+.cap-cell {
+  position: relative;
+  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cap-cell:hover {
+  box-shadow: inset 0 0 50px -12px rgba(91,126,168,0.08);
+}
+
+.insight-row {
+  transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.35s ease;
+}
+
+.insight-row:hover {
+  padding-left: 10px;
+  background-color: rgba(91,126,168,0.03);
+}
+
+.insight-row:hover .ins-title {
+  color: #f0f1f5;
+}
+
+.contact-link {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.contact-link:hover {
+  background-size: 100% 1px;
+  color: #c0c8d8;
+}
+
+.nav-link {
+  color: var(--ink-tertiary);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-secondary);
+}
+
+.nav-link.current {
+  color: var(--ink);
+}
+
+.zh {
+  letter-spacing: 0.02em;
+}
+
+/* ━━ AI 聊天框（参考 Cursor：极简、扁平、输入条突出） ━━ */
+#chat-box.chat-inline {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  position: relative;
+  z-index: 10;
+}
+
+.chat-inline-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  min-height: 240px;
+  max-height: 480px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-inline-panel .chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 0 20px;
+  min-height: 100px;
+  max-height: 300px;
+}
+
+.chat-messages:empty::before {
+  content: '输入你的问题';
+  display: block;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+  padding: 2px 0;
+}
+
+/* 消息行：与整站字阶统一，少装饰 */
+.chat-msg {
+  margin-bottom: 1.25rem;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+}
+
+.chat-msg.user {
+  text-align: right;
+}
+
+.chat-msg.user .chat-msg-bubble {
+  display: inline-block;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 18px 18px 4px 18px;
+  max-width: 80%;
+  text-align: left;
+  color: var(--ink);
+}
+
+.chat-msg.ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 10px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.chat-msg.ai .chat-msg-label {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  min-width: 24px;
+}
+
+.chat-msg.ai .chat-msg-bubble {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.chat-msg.ai .chat-effects {
+  flex-basis: 100%;
+  margin-left: 34px;
+}
+
+.chat-effects {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.chat-effects-title {
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+/* 输入区：Cursor 风格，一条胶囊条 + 发送 */
+.chat-input-wrap {
+  padding: 8px 0 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 6px 8px 6px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input-row:focus-within {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(91, 126, 168, 0.15);
+}
+
+.chat-input {
+  flex: 1;
+  min-height: 38px;
+  max-height: 120px;
+  padding: 10px 4px 10px 0;
+  background: transparent !important;
+  border: none !important;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 300;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: none;
+  pointer-events: auto;
+  -webkit-user-select: text;
+  user-select: text;
+  letter-spacing: 0.02em;
+}
+
+.chat-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.chat-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.chat-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.chat-send:hover:not(:disabled) {
+  background: #6b8eb8;
+  transform: scale(1.05);
+}
+
+.chat-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chat-send svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chat-typing {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+}
+
+.chat-typing span {
+  width: 6px;
+  height: 6px;
+  background: var(--ink-tertiary);
+  border-radius: 50%;
+  animation: chat-bounce 1.4s ease-in-out infinite;
+}
+
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes chat-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ━━ 服务页：左侧聊天栏 + 中间栏（固定视口高度，输入框始终可见） ━━ */
+.services-page {
+  display: flex;
+  height: calc(100vh - 57px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.services-chat {
+  width: 360px;
+  flex-shrink: 0;
+  height: 100%;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.services-chat > div:first-child {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.services-chat > div > p:first-of-type {
+  flex-shrink: 0;
+  letter-spacing: 0.14em;
+}
+
+.services-chat #chat-box.chat-inline {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.services-chat .chat-inline-panel {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  border-radius: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.services-chat .chat-messages {
+  flex: 1;
+  min-height: 80px;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.services-chat .chat-input-wrap {
+  flex-shrink: 0;
+  padding: 12px 16px 16px;
+  background: var(--surface-1);
+  border-top: 1px solid var(--line);
+}
+
+.services-chat .chat-input-wrap,
+.services-chat .chat-input-row,
+.services-chat .chat-input,
+.services-chat .chat-send {
+  pointer-events: auto;
+}
+
+.services-chat .chat-input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.services-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2.5rem 3rem 3rem;
+  transition: opacity 0.25s ease;
+  background: var(--surface-0);
+}
+
+/* 中间栏滑出：聊天触发展示时，服务描述向左滑出，给要展示的内容让出位置 */
+.services-slide-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.services-slide-container .services-main-view.default {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.services-slide-container .services-main-view.capabilities {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(100%, 0, 0); /* 初始在右侧外，滑入时占位 */
+  padding-top: 0.25rem;
+  background: var(--surface-0);
+}
+
+/* 有展示内容时：中间栏滑出到左侧外，要展示的内容滑入占满位置 */
+.services-main.has-result .services-slide-container .services-main-view.default {
+  transform: translate3d(-100%, 0, 0);
+}
+
+.services-main.has-result .services-slide-container .services-main-view.capabilities {
+  transform: translate3d(0, 0, 0);
+}
+
+.services-main-view {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 0;
+  padding-bottom: 3rem;
+  box-sizing: border-box;
+}
+
+.services-main-view.capabilities .cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  max-width: 560px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.services-main-view.capabilities .cap-grid > * {
+  background: var(--surface-1);
+  padding: 1.25rem 1.5rem;
+}

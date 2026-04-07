@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>因途实验室 — 首页版面设计</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: { 0:'#060709', 1:'#0b0c10', 2:'#101218', 3:'#161820', 4:'#1c1f28' },
+        ink: { DEFAULT:'#e2e4ea', secondary:'#939ab0', tertiary:'#5a607a', faint:'#333850', off:'#1f2336' },
+        line: { DEFAULT:'#1a1e2c', strong:'#242838' },
+        accent: { DEFAULT:'#5b7ea8', dim:'#3e5978', faint:'rgba(91,126,168,0.08)' },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  body::after {
+    content: ''; position: fixed; inset: 0;
+    opacity: 0.02; pointer-events: none; z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  ::selection { background: rgba(91, 126, 168, 0.2); }
+
+  .mark-line {
+    display: inline-block; width: 1px; height: 16px;
+    background: linear-gradient(180deg, transparent 0%, #5b7ea8 50%, transparent 100%);
+    vertical-align: middle; margin: 0 14px; opacity: 0.6;
+  }
+
+  .thesis-depth {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 70% at 30% 45%, rgba(91,126,168,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 90% at 75% 55%, rgba(50,70,110,0.04) 0%, transparent 55%);
+  }
+
+  .cap-cell {
+    position: relative;
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cap-cell:hover {
+    box-shadow: inset 0 0 50px -12px rgba(91,126,168,0.08);
+  }
+
+  .insight-row {
+    transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.35s ease;
+  }
+  .insight-row:hover {
+    padding-left: 10px;
+    background-color: rgba(91,126,168,0.03);
+  }
+  .insight-row:hover .ins-title { color: #f0f1f5; }
+
+  .contact-link {
+    text-decoration: none;
+    background-image: linear-gradient(#5b7ea8, #5b7ea8);
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+  }
+  .contact-link:hover { background-size: 100% 1px; color: #c0c8d8; }
+
+  .note-panel { border-left: 2px solid; }
+  .zh { letter-spacing: 0.02em; }
+</style>
+</head>
+<body class="bg-surface-0 text-ink font-sans antialiased">
+
+<!-- ━━━ 文档头 ━━━ -->
+<div class="max-w-[860px] mx-auto px-8 pt-14 pb-11 border-b border-line">
+  <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-tertiary">设计文档</p>
+  <p class="mt-2.5 text-[13px] text-ink-secondary font-light leading-relaxed zh">
+    IntuitionLab.space 完整原型。本文件为首页的视觉规范与设计意图；可交互多页原型见 <a href="prototype/index.html" class="text-accent hover:underline">prototype/</a>。
+  </p>
+  <div class="mt-8 p-6 bg-surface-1 rounded border border-line">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-faint mb-4">站点结构</p>
+    <pre class="text-[12px] text-ink-tertiary font-mono leading-[1.9] overflow-x-auto">/
+├── index.html      首页（主张 only；导航即服务/洞察入口，不另做入口区块。可选：洞察预览）
+├── services.html   服务（四类能力 + 公共服务列表 + 入口）
+├── insights.html    洞察列表（分页）
+└── insight.html     单篇洞察（正文页）</pre>
+    <p class="mt-4 text-[12px] text-ink-tertiary zh">导航：首页 | 服务 | 洞察 | 联系。首页不重复服务/洞察入口，避免硬凑内容。</p>
+    <p class="mt-3 text-[12px] text-ink-tertiary zh"><strong>AI 聊天框：</strong>页面内嵌（非悬浮），主内容与页脚之间，全站可用。输入需求 → 文字响应 + 其他影响（如创建任务、发送通知）。原型用 mock 响应；正式实现需接入 LLM 与工具调用。</p>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     L0 — 报头
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<nav class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-6 flex items-center justify-between">
+    <div class="flex items-center">
+      <span class="font-mono text-[14px] font-medium tracking-[0.12em] uppercase">INTUITIONLAB</span>
+      <span class="mark-line"></span>
+      <span class="text-[13px] text-ink-secondary tracking-[0.04em] zh">因途实验室</span>
+    </div>
+    <span class="text-[12px] text-ink-tertiary tracking-[0.02em] zh">网络安全 · 人工智能 · 工程实现</span>
+  </div>
+</nav>
+
+<!-- L0 意图 -->
+<div class="max-w-[860px] mx-auto px-8 py-7 border-b border-line">
+  <div class="note-panel border-amber-700/40 pl-5 py-1">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-amber-600/60 mb-2">L0 报头</p>
+    <p class="text-[13px] text-ink-secondary font-light leading-[1.85] zh">
+      <strong class="font-medium">位置：</strong>最顶部。身份识别。<strong class="font-medium">形式：</strong>英文名 font-medium（不再是 normal——存在感要更强，不能"虚"），14px。记号竖线 opacity 提到 0.6。中文名用 13px（和品类标签同级，不再缩小到 12px）。品类标签从等宽切到无衬线——等宽字体只用于"标识"级信息，品类标签是"描述"级，用无衬线更自然。整体提升了对比度，让报头从"几乎看不见"变成"轻声但清楚"。
+    </p>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     L1 — 核心主张
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section class="relative border-b border-line overflow-hidden">
+  <div class="thesis-depth"></div>
+  <div class="max-w-[860px] mx-auto px-8 pt-24 pb-28 relative">
+    <p class="text-[clamp(1.85rem,4vw,2.6rem)] font-extralight leading-[1.5] tracking-[0.03em] max-w-[640px] zh">
+      <span class="text-ink">突破性论文与生产系统之间的距离</span><br>
+      <span class="text-ink-tertiary">不是时间，</span><br>
+      <span class="text-ink" style="font-weight:300">是工程能力。</span>
+    </p>
+    <p class="mt-8 text-[14px] font-light text-ink-secondary leading-[1.8] max-w-[480px] zh">
+      我们读论文，然后把其中最有价值的部分变成可以跑在生产环境里的系统。
+    </p>
+  </div>
+</section>
+
+<!-- L1 意图 -->
+<div class="max-w-[860px] mx-auto px-8 py-7 border-b border-line">
+  <div class="note-panel border-blue-700/40 pl-5 py-1">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-blue-600/60 mb-2">L1 核心主张</p>
+    <p class="text-[13px] text-ink-secondary font-light leading-[1.85] zh">
+      <strong class="font-medium">关键变化：</strong>留白从 pt-40/pb-44 缩回 pt-24/pb-28。上一版的巨大留白让页面感觉像空荡的展厅——自信变成了冷清。新的比例仍然慷慨（上 6rem 下 7rem），但不再让人觉得这个网站没人来过。<br><br>
+      <strong class="font-medium">新增副文案：</strong>主张下方加了一句话："我们读论文，然后把其中最有价值的部分变成可以跑在生产环境里的系统。" 这不是功能描述——它是主张的"人话版本"。主张用戏剧化的语言制造冲击，副文案用朴实的语言收住，告诉来访者"具体来说我们做什么"。两层配合才完整：第一行让人停下来，第二行让人点头。副文案 14px、ink-secondary、max-width 480px——比主张小一档，视觉从属，但可读性很好。<br><br>
+      背景渐变 opacity 从 6%/3% 提到 7%/4%。accent 色也从 #3d5a80 调到 #5b7ea8（更亮），让渐变更可感知——上一版太暗了，几乎看不到。
+    </p>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     L2 — 能力面
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-16">
+    <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint mb-8">服务能力</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 border border-line-strong" style="gap:1px; background:#242838;">
+      <div class="cap-cell bg-surface-0 px-9 py-8 cursor-pointer hover:bg-surface-1 group">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary/70 transition-colors duration-500 group-hover:text-ink-secondary">能力方向 A</p>
+          <span class="font-mono text-[10px] text-ink-faint/50 transition-all duration-500 group-hover:text-ink-tertiary group-hover:translate-x-0.5">→</span>
+        </div>
+        <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary transition-colors duration-500 group-hover:text-ink-secondary/60 zh">
+          一句话边界定义 —— 做什么、不做什么。
+        </p>
+      </div>
+      <div class="cap-cell bg-surface-0 px-9 py-8 cursor-pointer hover:bg-surface-1 group">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary/70 transition-colors duration-500 group-hover:text-ink-secondary">能力方向 B</p>
+          <span class="font-mono text-[10px] text-ink-faint/50 transition-all duration-500 group-hover:text-ink-tertiary group-hover:translate-x-0.5">→</span>
+        </div>
+        <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary transition-colors duration-500 group-hover:text-ink-secondary/60 zh">
+          一句话边界定义 —— 做什么、不做什么。
+        </p>
+      </div>
+      <div class="cap-cell bg-surface-0 px-9 py-8 cursor-pointer hover:bg-surface-1 group">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary/70 transition-colors duration-500 group-hover:text-ink-secondary">能力方向 C</p>
+          <span class="font-mono text-[10px] text-ink-faint/50 transition-all duration-500 group-hover:text-ink-tertiary group-hover:translate-x-0.5">→</span>
+        </div>
+        <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary transition-colors duration-500 group-hover:text-ink-secondary/60 zh">
+          一句话边界定义 —— 做什么、不做什么。
+        </p>
+      </div>
+      <div class="cap-cell bg-surface-0 px-9 py-8 cursor-pointer hover:bg-surface-1 group">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary/70 transition-colors duration-500 group-hover:text-ink-secondary">能力方向 D</p>
+          <span class="font-mono text-[10px] text-ink-faint/50 transition-all duration-500 group-hover:text-ink-tertiary group-hover:translate-x-0.5">→</span>
+        </div>
+        <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary transition-colors duration-500 group-hover:text-ink-secondary/60 zh">
+          一句话边界定义 —— 做什么、不做什么。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- L2 意图 -->
+<div class="max-w-[860px] mx-auto px-8 py-7 border-b border-line">
+  <div class="note-panel border-emerald-700/40 pl-5 py-1">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-emerald-600/60 mb-2">L2 服务 / 能力</p>
+    <p class="text-[13px] text-ink-secondary font-light leading-[1.85] zh">
+      <strong class="font-medium">当前方案：</strong>服务相关全部放在服务页。首页仅保留一句说明 +「了解服务 →」链接至 /services；不展示四格，避免重复、职责更清晰。<br><br>
+      <strong class="font-medium">若需四格：</strong>区域标签「服务能力」+ 2×2 网格；每格标题+描述+箭头；hover 内发光；点击 → /services#锚点。四格视觉规范见上。
+    </p>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     L3 — 洞察
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-16">
+    <div class="flex items-baseline justify-between mb-10">
+      <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint">洞察</p>
+      <span class="text-[12px] text-ink-tertiary cursor-pointer hover:text-ink-secondary transition-colors zh">查看全部 →</span>
+    </div>
+
+    <div class="insight-row flex justify-between items-baseline py-[16px] border-t border-line cursor-pointer">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">文章标题 —— 具体到不点进去就能获取信息</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.03</span>
+    </div>
+    <div class="insight-row flex justify-between items-baseline py-[16px] border-t border-line cursor-pointer">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">另一个标题 —— 具体、有观点、体现深度</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.02</span>
+    </div>
+    <div class="insight-row flex justify-between items-baseline py-[16px] border-t border-line cursor-pointer">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">第三条 —— 体现更新频率和持续产出</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.01</span>
+    </div>
+    <div class="insight-row flex justify-between items-baseline py-[16px] border-t border-line border-b cursor-pointer">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">第四条 —— 足够展示连续性，又不至于信息过载</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2025.12</span>
+    </div>
+  </div>
+</section>
+
+<!-- L3 意图 -->
+<div class="max-w-[860px] mx-auto px-8 py-7 border-b border-line">
+  <div class="note-panel border-violet-700/40 pl-5 py-1">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-violet-600/60 mb-2">L3 洞察</p>
+    <p class="text-[13px] text-ink-secondary font-light leading-[1.85] zh">
+      <strong class="font-medium">关键变化：</strong>加了"查看全部 →"链接——上一版列表是封闭的，像档案馆的展柜。加一个出口暗示"还有更多内容"，让网站感觉是活的、有深度的，不是只有首页四条。<br><br>
+      标题字重从 font-light（300）提到 font-normal（400）。上一版 300 太细了——四条标题在暗背景上显得虚弱，读起来吃力。400 让标题扎实可读，同时仍然不会像 500/600 那样"跳"出来抢注意力。日期色也从 faint/50 调回 faint（完整 opacity）——信息应该"安静"，不是"消失"。
+    </p>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     L4 — 版权栏
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<footer>
+  <div class="max-w-[860px] mx-auto px-8 py-10 flex items-baseline justify-between">
+    <a href="mailto:contact@intuitionlab.space" class="contact-link font-mono text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors">contact@intuitionlab.space</a>
+    <span class="font-mono text-[10px] text-ink-faint">© 2026 因途实验室</span>
+  </div>
+</footer>
+
+<!-- L4 意图 -->
+<div class="max-w-[860px] mx-auto px-8 py-7 border-t border-line">
+  <div class="note-panel border-red-800/40 pl-5 py-1">
+    <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-red-700/60 mb-2">L4 版权栏</p>
+    <p class="text-[13px] text-ink-secondary font-light leading-[1.85] zh">
+      版权 opacity 从 40% 恢复到完整——"几乎不可见"不是优雅，是让人觉得网站没做完。最小存在感 ≠ 最低可见度。
+    </p>
+  </div>
+</div>
+
+<!-- 视觉总纲 -->
+<div class="max-w-[860px] mx-auto px-8 pt-10 pb-20 border-t border-line mt-2">
+  <p class="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-faint mb-8">本轮调整的核心判断</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 text-[12px] text-ink-tertiary font-light leading-[1.85] zh">
+    <div>
+      <p class="font-mono text-[10px] text-accent-dim mb-2 uppercase tracking-[0.08em]">克制 ≠ 冷清</p>
+      <p>上一版的问题是把"减法"当成了目的。所有元素都在竞争谁更不可见——字号更小、颜色更淡、间距更大。结果不是优雅，是虚弱。这一版的原则是：每个元素都应该清晰可读，只是不争抢注意力。安静和消失是两件事。</p>
+    </div>
+    <div>
+      <p class="font-mono text-[10px] text-accent-dim mb-2 uppercase tracking-[0.08em]">自信 ≠ 高冷</p>
+      <p>上一版的留白和弱化传达的是"我们太忙了没空搭理你"，而不是"我们有实力"。4 个人的工程团队要面向企业客户——来访者需要感觉到"这里有人在、有事在做、我来对了地方"。副文案、区域标签、"查看全部"链接都在说同一件事：这是一个活的地方。</p>
+    </div>
+    <div>
+      <p class="font-mono text-[10px] text-accent-dim mb-2 uppercase tracking-[0.08em]">可见度</p>
+      <p>accent 色从 #3d5a80 调亮到 #5b7ea8，在暗背景上更可感知。所有 ink 灰阶整体提亮一档——secondary 从 #838899 到 #939ab0，tertiary 从 #474c5e 到 #5a607a。边框从 #141820 到 #1a1e2c。每个元素都更"在"了。</p>
+    </div>
+    <div>
+      <p class="font-mono text-[10px] text-accent-dim mb-2 uppercase tracking-[0.08em]">比例</p>
+      <p>L1 留白从 10+11rem 缩到 6+7rem。L2 加了区域标签和标题栏结构。L3 加了"查看全部"出口。L4 版权恢复可见。整体信息密度提升了约 30%，但没有变得拥挤——只是从"空旷"调到了"舒展"。</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

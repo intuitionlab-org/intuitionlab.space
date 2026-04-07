@@ -1,5 +1,7 @@
 # 数据目录（SurrealDB/DuckDB）
 data/
+data-preview/
+data-smoke-inspect/
 
 # Rust
 target/
@@ -12,6 +14,7 @@ target/
 .tmp/
 .vscode/
 sweep.timestamp
+history.txt
 
 # 日志
 *.log

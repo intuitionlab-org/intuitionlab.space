@@ -1,0 +1,38 @@
+/**
+ * 设计 Token — CSS 变量形式
+ * 与 tokens.toml、prototype/shared.css 一致，可供 Dioxus 打包或静态引入。
+ */
+:root {
+  /* Surface */
+  --surface-0: #060709;
+  --surface-1: #0b0c10;
+  --surface-2: #101218;
+  --surface-3: #161820;
+  --surface-4: #1c1f28;
+
+  /* Ink */
+  --ink: #e2e4ea;
+  --ink-secondary: #939ab0;
+  --ink-tertiary: #5a607a;
+  --ink-faint: #333850;
+  --ink-off: #1f2336;
+
+  /* Line */
+  --line: #1a1e2c;
+  --line-strong: #242838;
+
+  /* Accent */
+  --accent: #5b7ea8;
+  --accent-dim: #3e5978;
+  --accent-faint: rgba(91, 126, 168, 0.08);
+
+  /* Layout */
+  --page-max-width: 860px;
+  --page-gutter: 2rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.35s;
+  --duration-slow: 0.5s;
+}

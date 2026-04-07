@@ -1,0 +1,14 @@
+{
+  "name": "intuitionlab-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "check:prereqs": "../scripts/check-desktop-prereqs.sh",
+    "dev": "npm run check:prereqs && tauri dev",
+    "build": "npm run check:prereqs && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.0.0"
+  }
+}

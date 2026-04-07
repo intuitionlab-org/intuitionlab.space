@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "IntuitionLab Desktop",
+  "version": "0.1.0",
+  "identifier": "com.intuitionlab.desktop",
+  "build": {
+    "beforeDevCommand": "cd ../web && npm run dev",
+    "beforeBuildCommand": "cd ../web && NEXT_OUTPUT_MODE=export npm run build",
+    "devUrl": "http://127.0.0.1:3000",
+    "frontendDist": "../../web/out"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "IntuitionLab",
+        "resizable": true,
+        "fullscreen": false,
+        "width": 1400,
+        "height": 900
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all"
+  }
+}

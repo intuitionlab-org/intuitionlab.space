@@ -1,0 +1,13 @@
+[package]
+name = "intuitionlab-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+surrealdb = { version = "3", default-features = false, features = ["kv-mem"] }
+duckdb = { version = "1" }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1", features = ["rt"] }

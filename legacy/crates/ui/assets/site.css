@@ -1,0 +1,24 @@
+/**
+ * IntuitionLab styles entrypoint.
+ *
+ * Keep this file as the single public stylesheet URL and import layered
+ * style domains from here so the browser cascade stays explicit.
+ */
+
+@layer tokens, base, utilities, layout, components, features;
+
+@import url("/assets/styles/foundation/tokens.css") layer(tokens);
+@import url("/assets/styles/foundation/base.css") layer(base);
+@import url("/assets/styles/foundation/utilities.css") layer(utilities);
+
+@import url("/assets/styles/layout/shell.css") layer(layout);
+
+@import url("/assets/styles/components/navigation.css") layer(components);
+@import url("/assets/styles/components/surfaces.css") layer(components);
+@import url("/assets/styles/components/forms.css") layer(components);
+@import url("/assets/styles/components/interactive.css") layer(components);
+
+@import url("/assets/styles/features/home.css") layer(features);
+@import url("/assets/styles/features/narrative.css") layer(features);
+@import url("/assets/styles/features/platform.css") layer(features);
+@import url("/assets/styles/features/service-system.css") layer(features);

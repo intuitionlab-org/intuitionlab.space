@@ -1,0 +1,7 @@
+{
+  "name": "IntuitionLab Dev",
+  "dockerComposeFile": "../docker-compose.dev.yml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose"
+}

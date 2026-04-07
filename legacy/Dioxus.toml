@@ -1,0 +1,19 @@
+[application]
+name = "intuitionlab-ui"
+asset_dir = "legacy/crates/ui/assets"
+sub_package = "intuitionlab-ui"
+
+[web.app]
+title = "IntuitionLab — 因途实验室"
+
+[web.watcher]
+reload_html = true
+watch_path = ["legacy/crates/ui/src", "crates/api/src", "crates/core/src", "legacy/crates/ui/assets"]
+
+[web.resource]
+style = []
+script = []
+
+[web.resource.dev]
+style = []
+script = []

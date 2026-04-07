@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/api",
+    "crates/http",
+    "crates/ffi",
+]
+exclude = [
+    "desktop/src-tauri",
+    "legacy/crates/ui",
+]
+
+[profile.release]
+panic = "abort"

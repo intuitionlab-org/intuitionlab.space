@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洞察 — 因途实验室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: { 0:'#060709', 1:'#0b0c10', 2:'#101218', 3:'#161820', 4:'#1c1f28' },
+        ink: { DEFAULT:'#e2e4ea', secondary:'#939ab0', tertiary:'#5a607a', faint:'#333850', off:'#1f2336' },
+        line: { DEFAULT:'#1a1e2c', strong:'#242838' },
+        accent: { DEFAULT:'#5b7ea8', dim:'#3e5978', faint:'rgba(91,126,168,0.08)' },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="bg-surface-0 text-ink font-sans antialiased">
+
+<nav class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center no-underline text-inherit hover:opacity-90 transition-opacity">
+      <span class="font-mono text-[14px] font-medium tracking-[0.12em] uppercase">INTUITIONLAB</span>
+      <span class="mark-line"></span>
+      <span class="text-[13px] text-ink-secondary tracking-[0.04em] zh">因途实验室</span>
+    </a>
+    <div class="flex items-center gap-8">
+      <a href="index.html" class="nav-link zh">首页</a>
+      <a href="services.html" class="nav-link zh">服务</a>
+      <a href="insights.html" class="nav-link current zh">洞察</a>
+      <a href="mailto:contact@intuitionlab.space" class="nav-link">联系</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-[860px] mx-auto px-8 py-16">
+  <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint mb-4">洞察</p>
+  <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-extralight leading-[1.4] tracking-[0.02em] zh mb-16">
+    技术思考与行业观察。<br>
+    <span class="text-ink-tertiary">不定期更新。</span>
+  </h1>
+
+  <div class="border-t border-line">
+    <a href="insight.html" class="insight-row flex justify-between items-baseline py-[18px] border-b border-line cursor-pointer block no-underline text-inherit hover:bg-surface-1/50">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">欺骗网络中的 Loom：把未授权访问引向可控环境</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.03</span>
+    </a>
+    <a href="insight.html" class="insight-row flex justify-between items-baseline py-[18px] border-b border-line cursor-pointer block no-underline text-inherit hover:bg-surface-1/50">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">从论文到生产：我们如何做 AI 工程落地</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.02</span>
+    </a>
+    <a href="insight.html" class="insight-row flex justify-between items-baseline py-[18px] border-b border-line cursor-pointer block no-underline text-inherit hover:bg-surface-1/50">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">安全与可观测性 —— 平台能力的边界</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2026.01</span>
+    </a>
+    <a href="insight.html" class="insight-row flex justify-between items-baseline py-[18px] border-b border-line cursor-pointer block no-underline text-inherit hover:bg-surface-1/50">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">为什么「工程能力」比「时间」更关键</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2025.12</span>
+    </a>
+    <a href="insight.html" class="insight-row flex justify-between items-baseline py-[18px] border-b border-line cursor-pointer block no-underline text-inherit hover:bg-surface-1/50">
+      <span class="ins-title text-[14px] font-normal leading-[1.65] pr-10 transition-colors duration-300 zh">工程能力与交付节奏</span>
+      <span class="font-mono text-[11px] text-ink-faint whitespace-nowrap tabular-nums">2025.11</span>
+    </a>
+  </div>
+
+  <div class="mt-12 flex justify-between items-center">
+    <span class="text-[12px] text-ink-faint zh">共 5 篇</span>
+    <div class="flex gap-4 text-[12px]">
+      <span class="text-ink-faint font-mono">← 上一页</span>
+      <a href="#" class="text-ink-tertiary hover:text-ink-secondary transition-colors font-mono">下一页 →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="max-w-[860px] mx-auto px-8 py-10 flex items-baseline justify-between">
+    <a href="mailto:contact@intuitionlab.space" class="contact-link font-mono text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors">contact@intuitionlab.space</a>
+    <span class="font-mono text-[10px] text-ink-faint">© 2026 因途实验室</span>
+  </div>
+</footer>
+
+</body>
+</html>

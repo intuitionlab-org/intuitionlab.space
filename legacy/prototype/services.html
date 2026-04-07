@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务 — 因途实验室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: { 0:'#060709', 1:'#0b0c10', 2:'#101218', 3:'#161820', 4:'#1c1f28' },
+        ink: { DEFAULT:'#e2e4ea', secondary:'#939ab0', tertiary:'#5a607a', faint:'#333850', off:'#1f2336' },
+        line: { DEFAULT:'#1a1e2c', strong:'#242838' },
+        accent: { DEFAULT:'#5b7ea8', dim:'#3e5978', faint:'rgba(91,126,168,0.08)' },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="bg-surface-0 text-ink font-sans antialiased page-services">
+
+<nav class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center no-underline text-inherit hover:opacity-90 transition-opacity">
+      <span class="font-mono text-[14px] font-medium tracking-[0.12em] uppercase">INTUITIONLAB</span>
+      <span class="mark-line"></span>
+      <span class="text-[13px] text-ink-secondary tracking-[0.04em] zh">因途实验室</span>
+    </a>
+    <div class="flex items-center gap-8">
+      <a href="index.html" class="nav-link zh">首页</a>
+      <a href="services.html" class="nav-link current zh">服务</a>
+      <a href="insights.html" class="nav-link zh">洞察</a>
+      <a href="mailto:contact@intuitionlab.space" class="nav-link">联系</a>
+    </div>
+  </div>
+</nav>
+
+<div class="services-page">
+  <aside class="services-chat">
+    <div class="flex flex-col flex-1 min-h-0">
+      <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint px-4 pt-4 pb-2">AI</p>
+      <div id="chat-box" class="chat-inline flex-1 flex flex-col min-h-0" data-chat-context="services">
+        <div class="chat-inline-panel flex-1 flex flex-col min-h-0">
+          <div class="chat-messages flex-1 min-h-0 overflow-y-auto"></div>
+          <div class="chat-input-wrap flex-shrink-0">
+            <div class="chat-input-row">
+              <textarea class="chat-input" placeholder="输入你的问题，例如：给我展示一下你的服务能力" rows="1"></textarea>
+              <button class="chat-send" type="button" aria-label="发送">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="services-main" id="services-main">
+    <div class="services-slide-container">
+      <div class="services-main-view default" id="view-default">
+      <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint mb-4">服务</p>
+      <p class="mb-8"><button type="button" id="btn-show-capabilities" class="text-[13px] font-mono text-accent hover:text-ink border border-line hover:border-line-strong rounded px-4 py-2 transition-colors zh">展示服务能力（测试滑动）</button></p>
+      <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-extralight leading-[1.4] tracking-[0.02em] zh mb-16">
+        我们将研究成果以服务形式对外提供。<br>
+        <span class="text-ink-tertiary">不是演示，是可用的生产级系统。</span>
+      </h1>
+      <div class="space-y-16">
+        <section id="deception" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between mb-6">
+            <h2 class="font-mono text-[13px] font-medium tracking-[0.08em] uppercase text-ink-secondary">欺骗网络空间</h2>
+            <span class="text-[11px] text-ink-faint font-mono">Deception Network Space</span>
+          </div>
+          <p class="text-[14px] font-light leading-[1.8] text-ink-secondary zh mb-4 max-w-[600px]">
+            由大量欺骗性服务（概念上为蜜罐）构成的网络空间。开源 agent <strong class="text-ink-tertiary">Loom</strong> 可将未授权访问代理到任意目的；可注册到本空间，使用欺骗性服务作为资源池，并在平台内配置、观测、分析。
+          </p>
+          <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary zh mb-8 max-w-[600px]">
+            在服务中你可：为 Loom 配置代理目标、接收 Loom 日志并分析、查看欺骗网络基于代理流量产出的分析结果。
+          </p>
+          <div class="border border-line-strong rounded p-6 bg-surface-1">
+            <p class="font-mono text-[11px] text-ink-faint mb-4">公共服务</p>
+            <ul class="space-y-3 text-[13px] text-ink-tertiary zh">
+              <li class="flex items-baseline gap-3">
+                <span class="text-accent font-mono text-[11px]">→</span>
+                <span class="flex-1">欺骗网络空间 — 配置 Loom、日志与分析、流量分析</span>
+                <a href="#" class="text-[11px] text-ink-faint hover:text-accent transition-colors">控制台</a>
+              </li>
+              <li class="flex items-baseline gap-3">
+                <span class="text-accent font-mono text-[11px]">→</span>
+                <span class="flex-1">Loom — 开源未授权访问代理 agent</span>
+                <a href="#" class="text-[11px] text-ink-faint hover:text-accent transition-colors">文档</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="security" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between mb-6">
+            <h2 class="font-mono text-[13px] font-medium tracking-[0.08em] uppercase text-ink-secondary">安全工程（其他）</h2>
+            <span class="text-[11px] text-ink-faint font-mono">Security Engineering</span>
+          </div>
+          <p class="text-[14px] font-light leading-[1.8] text-ink-secondary zh mb-8 max-w-[600px]">
+            漏洞检测、防护加固、合规审计等。面向生产环境的落地实现。
+          </p>
+          <div class="border border-line-strong rounded p-6 bg-surface-1">
+            <p class="font-mono text-[11px] text-ink-faint mb-4">公共服务</p>
+            <ul class="space-y-3 text-[13px] text-ink-tertiary zh">
+              <li class="flex items-baseline gap-3">
+                <span class="text-accent font-mono text-[11px]">→</span>
+                <span class="flex-1">其他安全服务占位</span>
+                <a href="#" class="text-[11px] text-ink-faint hover:text-accent transition-colors">文档</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="ai" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between mb-6">
+            <h2 class="font-mono text-[13px] font-medium tracking-[0.08em] uppercase text-ink-secondary">AI 工程</h2>
+            <span class="text-[11px] text-ink-faint font-mono">AI Engineering</span>
+          </div>
+          <p class="text-[14px] font-light leading-[1.8] text-ink-secondary zh mb-8 max-w-[600px]">
+            模型落地、推理优化、安全对齐。从论文到可部署系统。
+          </p>
+          <div class="border border-line-strong rounded p-6 bg-surface-1">
+            <p class="font-mono text-[11px] text-ink-faint mb-4">公共服务</p>
+            <ul class="space-y-3 text-[13px] text-ink-tertiary zh">
+              <li class="flex items-baseline gap-3">
+                <span class="text-accent font-mono text-[11px]">→</span>
+                <span class="flex-1">服务名称占位 —— 一句话描述</span>
+                <a href="#" class="text-[11px] text-ink-faint hover:text-accent transition-colors">控制台</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="platform" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between mb-6">
+            <h2 class="font-mono text-[13px] font-medium tracking-[0.08em] uppercase text-ink-secondary">平台能力</h2>
+            <span class="text-[11px] text-ink-faint font-mono">Platform</span>
+          </div>
+          <p class="text-[14px] font-light leading-[1.8] text-ink-secondary zh mb-8 max-w-[600px]">
+            API、工具链、可观测性。支撑服务稳定运行的基础设施。
+          </p>
+          <div class="border border-line-strong rounded p-6 bg-surface-1">
+            <p class="font-mono text-[11px] text-ink-faint mb-4">公共服务</p>
+            <ul class="space-y-3 text-[13px] text-ink-tertiary zh">
+              <li class="flex items-baseline gap-3">
+                <span class="text-accent font-mono text-[11px]">→</span>
+                <span class="flex-1">服务名称占位 —— 一句话描述</span>
+                <a href="#" class="text-[11px] text-ink-faint hover:text-accent transition-colors">文档</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="consulting" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between mb-6">
+            <h2 class="font-mono text-[13px] font-medium tracking-[0.08em] uppercase text-ink-secondary">技术咨询</h2>
+            <span class="text-[11px] text-ink-faint font-mono">Consulting</span>
+          </div>
+          <p class="text-[14px] font-light leading-[1.8] text-ink-secondary zh mb-8 max-w-[600px]">
+            架构评审、技术选型、落地实施。面向企业的深度合作。
+          </p>
+          <div class="border border-line rounded p-6 bg-surface-1/50">
+            <p class="text-[13px] text-ink-tertiary zh">
+              咨询类服务不通过线上公开。请通过 <a href="mailto:contact@intuitionlab.space" class="contact-link text-inherit">contact@intuitionlab.space</a> 联系。
+            </p>
+          </div>
+        </section>
+      </div>
+      </div>
+      <div class="services-main-view capabilities" id="view-capabilities">
+      <a href="#" class="inline-block text-[12px] text-ink-faint hover:text-ink-tertiary transition-colors mb-6 zh" id="back-to-services">← 返回服务描述</a>
+      <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-faint mb-4">服务能力</p>
+      <h2 class="text-[clamp(1.25rem,2.5vw,1.5rem)] font-extralight leading-[1.4] zh mb-8">四类能力概览</h2>
+      <div class="cap-grid">
+        <div class="cap-cell">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary mb-2">欺骗网络空间</p>
+          <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary zh">蜜罐式欺骗服务 + Loom 代理未授权访问；配置目标、接收日志、查看流量分析。</p>
+        </div>
+        <div class="cap-cell">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary mb-2">AI 工程</p>
+          <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary zh">模型落地、推理优化、安全对齐。从论文到可部署系统。</p>
+        </div>
+        <div class="cap-cell">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary mb-2">平台能力</p>
+          <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary zh">API、工具链、可观测性。支撑服务稳定运行的基础设施。</p>
+        </div>
+        <div class="cap-cell">
+          <p class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-secondary mb-2">技术咨询</p>
+          <p class="text-[13px] font-light leading-[1.75] text-ink-tertiary zh">架构评审、技术选型、落地实施。面向企业的深度合作。</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="max-w-[860px] mx-auto px-8 py-10 flex items-baseline justify-between">
+    <a href="mailto:contact@intuitionlab.space" class="contact-link font-mono text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors">contact@intuitionlab.space</a>
+    <span class="font-mono text-[10px] text-ink-faint">© 2026 因途实验室</span>
+  </div>
+</footer>
+
+<script src="chat.js?v=inline-only"></script>
+<script src="services-page.js"></script>
+</body>
+</html>

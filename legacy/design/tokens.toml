@@ -1,0 +1,87 @@
+# IntuitionLab.space 设计 Token
+# 与 prototype/shared.css、wireframe 一致，供 Dioxus/CSS 实现引用。
+
+[color]
+  [color.surface]
+  0 = "#060709"
+  1 = "#0b0c10"
+  2 = "#101218"
+  3 = "#161820"
+  4 = "#1c1f28"
+
+  [color.ink]
+  default = "#e2e4ea"
+  secondary = "#939ab0"
+  tertiary = "#5a607a"
+  faint = "#333850"
+  off = "#1f2336"
+
+  [color.line]
+  default = "#1a1e2c"
+  strong = "#242838"
+
+  [color.accent]
+  default = "#5b7ea8"
+  dim = "#3e5978"
+  faint = "rgba(91,126,168,0.08)"
+
+[typography]
+  [typography.font_family]
+  mono = "JetBrains Mono, ui-monospace, monospace"
+  sans = "Inter, Noto Sans SC, system-ui, sans-serif"
+
+  [typography.scale]
+  # 用于 clamp 或 响应式
+  thesis_min = "1.85rem"
+  thesis_max = "2.6rem"
+  title = "clamp(1.5rem, 3vw, 2rem)"
+  body = "15px"
+  small = "13px"
+  caption = "12px"
+  label = "11px"
+  overline = "10px"
+
+  [typography.weight]
+  extralight = 200
+  light = 300
+  normal = 400
+  medium = 500
+  semibold = 600
+
+  [typography.letter_spacing]
+  tight = "0.02em"
+  wide = "0.04em"
+  wider = "0.06em"
+  widest = "0.12em"
+
+  [typography.line_height]
+  tight = 1.45
+  normal = 1.65
+  relaxed = 1.75
+  loose = 1.85
+  zh_body = 1.8
+
+[spacing]
+  page_max_width = "860px"
+  page_gutter = "2rem"   # 32px / px-8
+  section_y = "4rem"     # py-16
+  section_y_large = "6rem"
+  gap_sm = "0.5rem"
+  gap_md = "1rem"
+  gap_lg = "1.5rem"
+
+[radius]
+  sm = "6px"
+  md = "10px"
+  lg = "12px"
+  pill = "26px"
+
+[transition]
+  ease_out = "cubic-bezier(0.16, 1, 0.3, 1)"
+  duration_fast = "0.2s"
+  duration_normal = "0.35s"
+  duration_slow = "0.5s"
+
+[z_index]
+  chat = 9000
+  noise_overlay = 9999

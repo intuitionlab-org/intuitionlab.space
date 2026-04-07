@@ -1,0 +1,21 @@
+.cap-cell {
+  position: relative;
+  transition: background-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+
+.cap-cell:hover {
+  box-shadow: inset 0 0 50px -12px rgba(91, 126, 168, 0.08);
+}
+
+.insight-row {
+  transition: padding-left 0.35s var(--ease-out), background-color 0.35s ease;
+}
+
+.insight-row:hover {
+  padding-left: 10px;
+  background-color: rgba(91, 126, 168, 0.03);
+}
+
+.insight-row:hover .ins-title {
+  color: #f0f1f5;
+}

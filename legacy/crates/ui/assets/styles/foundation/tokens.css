@@ -1,0 +1,25 @@
+:root {
+  --surface-0: #060709;
+  --surface-1: #0b0c10;
+  --surface-2: #101218;
+  --surface-3: #161820;
+  --surface-4: #1c1f28;
+  --ink: #e2e4ea;
+  --ink-secondary: #939ab0;
+  --ink-tertiary: #5a607a;
+  --ink-faint: #333850;
+  --ink-off: #1f2336;
+  --line: #1a1e2c;
+  --line-strong: #242838;
+  --accent: #5b7ea8;
+  --accent-dim: #3e5978;
+  --accent-faint: rgba(91, 126, 168, 0.08);
+  --panel-radius: 16px;
+  --panel-padding: 1.5rem;
+  --panel-padding-comfort-block: 1.25rem;
+  --panel-padding-comfort-inline: 1.35rem;
+  --panel-border: 1px solid var(--line);
+  --page-max-width: 860px;
+  --page-gutter: 32px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

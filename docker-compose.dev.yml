@@ -1,0 +1,19 @@
+# 开发与运行环境
+# 构建: docker compose -f docker-compose.dev.yml build
+# 运行: docker compose -f docker-compose.dev.yml run --rm dev
+
+services:
+  dev:
+    image: intuitionlab-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/workspace
+      - ./data:/workspace/data
+    working_dir: /workspace
+    ports:
+      - "8080:8080"
+    stdin_open: true
+    tty: true
+    # 无 command，使用 Dockerfile 默认 CMD sleep infinity；up -d 后台运行，需进 shell 时 exec

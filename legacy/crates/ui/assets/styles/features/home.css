@@ -1,0 +1,15 @@
+.thesis-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 30% 45%, rgba(91, 126, 168, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 90% at 75% 55%, rgba(50, 70, 110, 0.04) 0%, transparent 55%);
+}
+
+.thesis-title {
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  font-weight: 200;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Project shape:
+  - ARCHITECTURE.md is the highest-level source for long-term architecture
+  - OpenSpec artifacts must stay consistent with ARCHITECTURE.md
+  - Rust-centered system with multiple delivery surfaces
+  - architecture and change design live under openspec/
+  - legacy/ contains retired Dioxus UI, old design/prototype assets, and other non-authoritative references
+
+  Committed platform choices:
+  - axum is the formal HTTP service carrier for api
+  - Next.js is the formal product runtime for web
+  - shadcn is the formal product UI component system for web
+  - Tauri is the formal packaging/container layer around web for desktop distribution
+
+  Stable architecture principles:
+  - core is the system body
+  - api is the shared service contract
+  - ffi is the host adapter boundary
+  - the formal product frontend lives in web
+  - desktop packages web rather than defining a second product frontend
+  - product delivery surfaces must not depend on core directly
+  - shared backend capability should enter api first unless it is clearly host-local
+  - ffi may expose service capabilities and may also adapt local core capabilities directly
+  - ffi is not another backend
+
+  Change design expectations:
+  - prefer boundary clarity over framework-specific coupling
+  - treat implementation technology choices as secondary to layer responsibilities
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>因途实验室 — IntuitionLab.space</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: { 0:'#060709', 1:'#0b0c10', 2:'#101218', 3:'#161820', 4:'#1c1f28' },
+        ink: { DEFAULT:'#e2e4ea', secondary:'#939ab0', tertiary:'#5a607a', faint:'#333850', off:'#1f2336' },
+        line: { DEFAULT:'#1a1e2c', strong:'#242838' },
+        accent: { DEFAULT:'#5b7ea8', dim:'#3e5978', faint:'rgba(91,126,168,0.08)' },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="bg-surface-0 text-ink font-sans antialiased">
+
+<nav class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center no-underline text-inherit hover:opacity-90 transition-opacity">
+      <span class="font-mono text-[14px] font-medium tracking-[0.12em] uppercase">INTUITIONLAB</span>
+      <span class="mark-line"></span>
+      <span class="text-[13px] text-ink-secondary tracking-[0.04em] zh">因途实验室</span>
+    </a>
+    <div class="flex items-center gap-8">
+      <a href="index.html" class="nav-link current zh">首页</a>
+      <a href="services.html" class="nav-link zh">服务</a>
+      <a href="insights.html" class="nav-link zh">洞察</a>
+      <a href="mailto:contact@intuitionlab.space" class="nav-link">联系</a>
+    </div>
+  </div>
+</nav>
+
+<section class="relative border-b border-line overflow-hidden">
+  <div class="thesis-depth"></div>
+  <div class="max-w-[860px] mx-auto px-8 pt-24 pb-28 relative">
+    <p class="text-[clamp(1.85rem,4vw,2.6rem)] font-extralight leading-[1.5] tracking-[0.03em] max-w-[640px] zh">
+      <span class="text-ink">突破性论文与生产系统之间的距离</span><br>
+      <span class="text-ink-tertiary">不是时间，</span><br>
+      <span class="text-ink" style="font-weight:300">是工程能力。</span>
+    </p>
+    <p class="mt-8 text-[14px] font-light text-ink-secondary leading-[1.8] max-w-[480px] zh">
+      我们读论文，然后把其中最有价值的部分变成可以跑在生产环境里的系统。
+    </p>
+  </div>
+</section>
+
+<section class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 pt-20 pb-24">
+    <p class="text-[14px] font-light text-ink-secondary leading-[1.8] max-w-[480px] mb-4 zh">想进一步了解？</p>
+    <a href="services.html" class="text-[13px] text-ink-tertiary hover:text-ink-secondary transition-colors zh font-mono tracking-[0.02em]">在服务页与 AI 对话 →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="max-w-[860px] mx-auto px-8 py-10 flex items-baseline justify-between">
+    <a href="mailto:contact@intuitionlab.space" class="contact-link font-mono text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors">contact@intuitionlab.space</a>
+    <span class="font-mono text-[10px] text-ink-faint">© 2026 因途实验室</span>
+  </div>
+</footer>
+
+<script src="chat.js?v=inline-only"></script>
+</body>
+</html>

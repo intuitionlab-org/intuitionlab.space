@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欺骗网络中的 Loom：把未授权访问引向可控环境 — 因途实验室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: { 0:'#060709', 1:'#0b0c10', 2:'#101218', 3:'#161820', 4:'#1c1f28' },
+        ink: { DEFAULT:'#e2e4ea', secondary:'#939ab0', tertiary:'#5a607a', faint:'#333850', off:'#1f2336' },
+        line: { DEFAULT:'#1a1e2c', strong:'#242838' },
+        accent: { DEFAULT:'#5b7ea8', dim:'#3e5978', faint:'rgba(91,126,168,0.08)' },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="bg-surface-0 text-ink font-sans antialiased">
+
+<nav class="border-b border-line">
+  <div class="max-w-[860px] mx-auto px-8 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center no-underline text-inherit hover:opacity-90 transition-opacity">
+      <span class="font-mono text-[14px] font-medium tracking-[0.12em] uppercase">INTUITIONLAB</span>
+      <span class="mark-line"></span>
+      <span class="text-[13px] text-ink-secondary tracking-[0.04em] zh">因途实验室</span>
+    </a>
+    <div class="flex items-center gap-8">
+      <a href="index.html" class="nav-link zh">首页</a>
+      <a href="services.html" class="nav-link zh">服务</a>
+      <a href="insights.html" class="nav-link current zh">洞察</a>
+      <a href="mailto:contact@intuitionlab.space" class="nav-link">联系</a>
+    </div>
+  </div>
+</nav>
+
+<article class="max-w-[640px] mx-auto px-8 py-16">
+  <a href="insights.html" class="inline-block text-[12px] text-ink-faint hover:text-ink-tertiary transition-colors mb-8 zh">← 返回洞察</a>
+
+  <header class="mb-12">
+    <p class="font-mono text-[11px] text-ink-faint mb-4">2026.03</p>
+    <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-light leading-[1.45] tracking-[0.02em] zh mb-6">
+      欺骗网络中的 Loom：把未授权访问引向可控环境
+    </h1>
+    <p class="text-[13px] text-ink-tertiary zh">
+      将未授权访问安全引向欺骗环境，便于观测与溯源。
+    </p>
+  </header>
+
+  <div class="prose prose-invert max-w-none text-[15px] font-light leading-[1.85] text-ink-secondary zh">
+    <p class="mb-6">
+      正文占位。这里是文章的第一段。技术类文章通常需要清晰的结构：问题背景、方法、结论、局限。占位内容由团队替换。
+    </p>
+    <p class="mb-6">
+      第二段。可以包含代码块、图表、公式的占位。实际实现时，正文可能来自 Markdown 或 MDX 渲染。
+    </p>
+    <h2 class="text-[16px] font-normal text-ink mt-10 mb-4">小节标题</h2>
+    <p class="mb-6">
+      小节内容。保持层级清晰，便于扫描。
+    </p>
+    <h2 class="text-[16px] font-normal text-ink mt-10 mb-4">结论</h2>
+    <p>
+      结论或延伸思考。可以在这里加相关链接、引用、联系方式。
+    </p>
+  </div>
+
+  <footer class="mt-16 pt-8 border-t border-line">
+    <a href="insights.html" class="text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors zh">← 返回洞察列表</a>
+  </footer>
+</article>
+
+<footer class="border-t border-line mt-16">
+  <div class="max-w-[860px] mx-auto px-8 py-10 flex items-baseline justify-between">
+    <a href="mailto:contact@intuitionlab.space" class="contact-link font-mono text-[12px] text-ink-tertiary hover:text-ink-secondary transition-colors">contact@intuitionlab.space</a>
+    <span class="font-mono text-[10px] text-ink-faint">© 2026 因途实验室</span>
+  </div>
+</footer>
+
+</body>
+</html>
