@@ -1,0 +1,19 @@
+# 数据目录（SurrealDB/DuckDB）
+data/
+
+# Rust
+target/
+
+# 环境
+.env
+.env.*
+
+# 日志
+*.log
+
+# Node / Web
+node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+desktop/src-tauri/target/
