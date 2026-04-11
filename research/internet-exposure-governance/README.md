@@ -35,6 +35,7 @@
 12. `108-norm-layer-design-v1.zh.md`
 13. `109-governance-layer-design-v1.zh.md`
 14. `94-stix-concept-reuse.zh.md`
+15. `110-web-page-structure-brief.zh.md`
 
 这些已经足够支撑当前阶段的继续研究。
 
@@ -110,6 +111,7 @@ npm run research:new:note -- <slug>
 - `108-norm-layer-design-v1.zh.md`: 规范层详细设计第一版
 - `109-governance-layer-design-v1.zh.md`: 治理层详细设计第一版
 - `94-stix-concept-reuse.zh.md`: 当前保留的 STIX 基础复用建议
+- `110-web-page-structure-brief.zh.md`: 当前 `web/` 页面结构简表
 - `76-84`: 从研究便利入口出发、且仍保留在当前目录中的原始分析材料
 - `60-66`: 外部案例与公开资料笔记
 - `70-74`: 更早一轮产品与能力组织材料
